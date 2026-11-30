@@ -1,0 +1,45 @@
+<main>
+    <h1>Registro de Vehículos</h1>
+   <form (ngSubmit)="registrar()" #form="ngForm">
+        <label for="placa">Placa:</label>
+        <input type="text" [(ngModel)]="vehiculo.placa" name="placa" placeholder="Placa" required />
+        <label for="marca">Marca:</label>
+        <input type="text" [(ngModel)]="vehiculo.marca" name="marca" placeholder="Marca" required />
+        <label for="fabricacion">Año de fabricación:</label>
+        <input type="number" [(ngModel)]="vehiculo.fabricacion" name="fabricacion" placeholder="Año de fabricación" required />
+        <label for="valor_comercial">Valor comercial:</label>
+        <input type="number" [(ngModel)]="vehiculo.valor_comercial" name="valor_comercial" placeholder="Valor comercial" required />
+        <label for="propietario">Propietario:</label>
+        <input type="text" [(ngModel)]="vehiculo.propietario" name="propietario" placeholder="Propietario" required />
+        <label for="codigo_revision">Código de Revisión:</label>
+        <input type="text" [(ngModel)]="vehiculo.codigo_revision" name="codigo_revision" placeholder="Código de revisión" required />
+        <button type="submit">Registrar Vehículo</button>
+    </form>
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Placa</th>
+                <th>Propietario</th>
+                <th>Marca</th>
+                <th>Ano</th>
+                <th>Valor Comercial</th>
+                <th>Código de Revisión</th>
+
+            </tr>
+        </thead>
+        <tbody>
+            @for (v of servicio.vehiculosSignal(); track v.placa) {
+                <tr>
+                    <td>{{ v.placa }}</td>
+                    <td>{{ v.propietario }}</td>
+                    <td>{{ v.marca }}</td>
+                    <td>{{ v.fabricacion }}</td>
+                    <td>{{ v.valor_comercial }}</td>
+                    <td>{{ v.codigo_revision }}</td>
+                </tr>
+            } @empty {
+                <tr><td colspan="5">No hay vehículos registrados.</td></tr>
+            }
+        </tbody>
+    </table>
+</main>
