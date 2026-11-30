@@ -10,12 +10,12 @@ app.use(express.json());
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS VEHICULOS (
-    placa TEXT PRIMARY KEY AUTOINCREMENT,
+    placa TEXT PRIMARY KEY NOT NULL,
     propietario TEXT NOT NULL,
     marca TEXT NOT NULL,
-    fabricacion INTEGER NOT NULL,
-    valor_comercial NUMERIC NOT NULL,
-    codigo_revision TEXT NOT NULL,
+    fabricacion NUMBER NOT NULL,
+    valor_comercial NUMBER NOT NULL,
+    codigo_revision TEXT NOT NULL
 
   )
 `);
@@ -31,7 +31,7 @@ app.post('/api/vehiculos', (req, res) => {
   }
 
   const cruce = db
-    .prepare("SELECT id FROM VEHICULOS WHERE placa = ?")
+    .prepare("SELECT placa FROM VEHICULOS WHERE placa = ?")
     .get(placa);
 
   if (cruce) {
